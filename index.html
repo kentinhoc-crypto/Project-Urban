@@ -3,42 +3,200 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>PROJECT URBAN 0.9</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#111;color:white;font-family:Arial;touch-action:none}
-canvas{display:block}
-button{background:#182536;color:white;border:1px solid #ffffff35;border-radius:9px;padding:11px;font-weight:bold}
+html,body{
+ margin:0;width:100%;height:100%;overflow:hidden;
+ background:#111;color:white;font-family:Arial;
+ touch-action:none;overscroll-behavior:none
+}
+canvas{display:block;width:100%;height:100%}
+button{
+ background:#182536;color:white;border:1px solid #ffffff35;
+ border-radius:9px;padding:11px;font-weight:bold;
+ touch-action:manipulation;user-select:none
+}
 button:active{background:#287db5}
-#start,#pause,#phone,#wheel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#080d14eF;z-index:20}
+#start,#pause,#phone,#wheel{
+ position:fixed;inset:0;display:flex;align-items:center;
+ justify-content:center;background:#080d14ef;z-index:20;
+ padding: max(10px,env(safe-area-inset-top))
+          max(10px,env(safe-area-inset-right))
+          max(10px,env(safe-area-inset-bottom))
+          max(10px,env(safe-area-inset-left))
+}
 #pause,#phone,#wheel{display:none}
-.panel{width:min(540px,94vw);max-height:90vh;overflow:auto;background:#121c29;border:1px solid #ffffff30;border-radius:15px;padding:20px}
+.panel{
+ width:min(540px,94vw);max-height:90vh;max-height:90dvh;
+ overflow:auto;background:#121c29;border:1px solid #ffffff30;
+ border-radius:15px;padding:20px
+}
 h1{letter-spacing:3px;font-size:25px}
 p{font-size:13px;color:#b8c5d3;line-height:1.5}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
-#top{position:absolute;top:12px;left:12px;display:flex;gap:7px;flex-wrap:wrap}
-.hudbox{background:#101820dc;padding:9px 11px;border-radius:8px;font-size:12px}
-#healthOuter{width:100px;height:7px;background:#555;margin-top:5px;border-radius:5px}
-#healthBar{height:100%;background:#38d878;width:100%;border-radius:5px}
-#bottom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;pointer-events:auto}
+#top{
+ position:absolute;top:12px;left:12px;display:flex;
+ gap:7px;flex-wrap:wrap;max-width:75%
+}
+.hudbox{
+ background:#101820dc;padding:9px 11px;
+ border-radius:8px;font-size:12px
+}
+#healthOuter{
+ width:100px;height:7px;background:#555;
+ margin-top:5px;border-radius:5px
+}
+#healthBar{
+ height:100%;background:#38d878;width:100%;border-radius:5px
+}
+#bottom{
+ position:absolute;right:12px;bottom:12px;
+ display:flex;gap:6px;pointer-events:auto
+}
 #bottom button{background:#101b2be8}
-#weaponInfo{position:absolute;right:12px;bottom:75px;background:#101820dd;padding:8px;border-radius:8px;font-size:12px}
-#message{position:absolute;top:100px;left:50%;transform:translateX(-50%);background:#111d2c;padding:10px;border-radius:8px;display:none}
-#stick{position:fixed;z-index:8;left:20px;bottom:22px;width:125px;height:125px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff18}
-#knob{width:45px;height:45px;border-radius:50%;background:#ffffff90;position:absolute;left:38px;top:38px}
-#mobileActions{position:fixed;z-index:9;right:15px;bottom:22px;display:grid;grid-template-columns:repeat(2,65px);gap:8px}
-#mobileActions button{height:55px;background:#101d2de8;padding:4px}
-#crosshair{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border:1px solid white;border-radius:50%;pointer-events:none}
-.tabs,.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+#weaponInfo{
+ position:absolute;right:12px;bottom:75px;
+ background:#101820dd;padding:8px;border-radius:8px;font-size:12px
+}
+#message{
+ position:absolute;top:100px;left:50%;
+ transform:translateX(-50%);background:#111d2c;
+ padding:10px;border-radius:8px;display:none;
+ max-width:85%;text-align:center
+}
+#stick{
+ position:fixed;z-index:8;left:20px;bottom:22px;
+ width:125px;height:125px;border:2px solid #ffffff50;
+ border-radius:50%;background:#ffffff18;
+ touch-action:none
+}
+#knob{
+ width:45px;height:45px;border-radius:50%;
+ background:#ffffff90;position:absolute;left:38px;top:38px;
+ pointer-events:none
+}
+#mobileActions{
+ position:fixed;z-index:9;right:15px;bottom:22px;
+ display:grid;grid-template-columns:repeat(2,65px);gap:8px
+}
+#mobileActions button{
+ height:55px;background:#101d2de8;padding:4px;
+ font-size:11px
+}
+#crosshair{
+ position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:8px;height:8px;border:1px solid white;
+ border-radius:50%;pointer-events:none
+}
+.tabs,.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:8px;margin:12px 0
+}
 #wheel .panel{width:min(420px,94vw);text-align:center}
-#wheelItems{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#wheelItems{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:10px
+}
 #wheelItems button{height:85px}
-#phone .panel{width:min(340px,92vw);min-height:450px;border:5px solid #343e49;border-radius:28px;background:#172a40}
-#phoneApps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
-.app{height:85px;background:#ffffff14;border-radius:13px;display:grid;place-items:center;cursor:pointer}
+#phone .panel{
+ width:min(340px,92vw);min-height:0;
+ max-height:88dvh;border:5px solid #343e49;
+ border-radius:28px;background:#172a40
+}
+#phoneApps{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin-top:20px
+}
+.app{
+ height:85px;background:#ffffff14;border-radius:13px;
+ display:grid;place-items:center;cursor:pointer;
+ touch-action:manipulation
+}
 .hidden{display:none!important}
-@media(min-width:850px){#stick,#mobileActions{display:none}}
+
+@media(min-width:850px){
+ #stick,#mobileActions{display:none}
+}
+
+/* AJUSTES PARA CELULARES */
+@media(max-width:849px){
+ html,body{width:100%;height:100%;height:100dvh}
+ #top{
+  top:calc(7px + env(safe-area-inset-top));
+  left:calc(7px + env(safe-area-inset-left));
+  max-width:calc(100% - 105px);
+  display:grid;grid-template-columns:repeat(2,max-content);
+  gap:4px
+ }
+ .hudbox{font-size:10px;padding:6px 8px}
+ #healthOuter{width:72px;height:5px;margin-top:3px}
+ #bottom{
+  top:calc(8px + env(safe-area-inset-top));
+  right:calc(7px + env(safe-area-inset-right));
+  bottom:auto;gap:4px
+ }
+ #bottom button{
+  font-size:9px;padding:8px 7px;border-radius:7px
+ }
+ #weaponInfo{
+  right:calc(8px + env(safe-area-inset-right));
+  bottom:calc(154px + env(safe-area-inset-bottom));
+  font-size:10px;padding:6px 8px
+ }
+ #message{top:105px;font-size:12px;padding:8px}
+ #stick{
+  left:calc(12px + env(safe-area-inset-left));
+  bottom:calc(13px + env(safe-area-inset-bottom));
+  width:112px;height:112px
+ }
+ #knob{left:32px;top:32px;width:44px;height:44px}
+ #mobileActions{
+  right:calc(10px + env(safe-area-inset-right));
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  grid-template-columns:repeat(2,58px);gap:6px
+ }
+ #mobileActions button{
+  height:48px;font-size:10px;padding:3px
+ }
+ .panel{
+  width:94vw;max-height:86dvh;padding:15px
+ }
+ h1{font-size:21px}
+ p{font-size:12px}
+ #phone .panel{width:min(330px,92vw);padding:15px}
+ #phoneApps{gap:9px;margin-top:14px}
+ .app{height:70px;font-size:13px}
+ #wheelItems button{height:70px}
+ #crosshair{width:7px;height:7px}
+}
+
+/* CELULAR EM MODO PAISAGEM */
+@media(max-height:500px) and (max-width:950px){
+ #top{
+  top:5px;left:7px;grid-template-columns:repeat(2,max-content);
+  gap:3px
+ }
+ .hudbox{font-size:9px;padding:5px 7px}
+ #healthOuter{width:65px}
+ #bottom{top:5px;right:6px}
+ #bottom button{padding:6px;font-size:9px}
+ #stick{
+  width:88px;height:88px;left:10px;bottom:8px
+ }
+ #knob{width:36px;height:36px;left:24px;top:24px}
+ #mobileActions{
+  right:9px;bottom:8px;grid-template-columns:repeat(2,55px);gap:5px
+ }
+ #mobileActions button{height:39px;font-size:9px}
+ #weaponInfo{bottom:105px;right:8px}
+ #message{top:65px}
+ .panel{max-height:92dvh;padding:10px}
+ #phone .panel{max-height:94dvh}
+ #phoneApps{margin-top:8px;gap:7px}
+ .app{height:55px}
+ #wheelItems button{height:55px}
+}
 </style>
 </head>
 <body>
@@ -249,7 +407,7 @@ function createWeapon(parent,index){
  const material=new THREE.MeshStandardMaterial({color:colors[index],emissive:colors[index],emissiveIntensity:.7});
  box(group,0,0,0,.16,.18,.48,mat(0x252c37));
  box(group,0,.02,-.23,.1,.1,.22,material);
- const grip=box(group,0,-.13,.1,.1,.22,.12,mat(0x15191f));
+ box(group,0,-.13,.1,.1,.22,.12,mat(0x15191f));
  group.position.set(.38,1.15,-.34);
  parent.add(group);
  return group;
@@ -626,7 +784,7 @@ stick.addEventListener("pointerdown",e=>{stickId=e.pointerId;stick.setPointerCap
 stick.addEventListener("pointermove",e=>{if(e.pointerId===stickId)moveStick(e)});
 function moveStick(e){
  const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
- let dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy),max=42;
+ let dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy),max=38;
  if(len>max){dx=dx/len*max;dy=dy/len*max}
  knob.style.transform=`translate(${dx}px,${dy}px)`;
  moveX=dx/max;moveY=dy/max;
@@ -640,6 +798,7 @@ function resize(){
  renderer.setSize(innerWidth,innerHeight);
 }
 window.addEventListener("resize",resize);
+window.addEventListener("orientationchange",()=>setTimeout(resize,150));
 
 makeChunk(0,0);updateChunks();spawnTraffic();spawnPeople();
 camera.position.set(0,5,9);camera.lookAt(0,1,0);
